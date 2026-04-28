@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Do you love me?</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --pink: rgb(235, 120, 139);
+            --dark-red: rgb(221, 37, 50);
+            --darker-red: rgb(162, 34, 43);
+            --deepest-red: rgb(96, 16, 34);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Pacifico", cursive;
+            color: white;
+            min-height: 100vh;
+        }
+
+        main {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: clamp(0.8rem, 2vw, 1.5rem);
+            background-color: var(--pink);
+            padding: 2rem 1rem;
+            text-align: center;
+        }
+
+        main img {
+            width: clamp(180px, 50vw, 400px);
+            height: auto;
+            display: block;
+        }
+
+        main h1 {
+            font-size: clamp(1.4rem, 5vw, 2.5rem);
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        #yesBtn,
+        #btn {
+            padding: clamp(0.6rem, 2vw, 1rem) clamp(1.2rem, 4vw, 2rem);
+            font-size: clamp(0.85rem, 2.5vw, 1rem);
+            cursor: pointer;
+            background: var(--dark-red);
+            color: white;
+            border: none;
+            border-radius: 0.5rem;
+            transition: background 0.2s ease;
+            white-space: nowrap;
+        }
+
+        #yesBtn:hover {
+            background: var(--darker-red);
+        }
+
+        #btn {
+            position: absolute;
+            transition: left 0.15s ease, top 0.15s ease, background 0.2s ease;
+        }
+
+        #btn:hover {
+            background: var(--darker-red);
+        }
+
+        @media (max-width: 480px) {
+            #btn {
+                position: static !important;
+                left: unset !important;
+                top: unset !important;
+            }
+        }
+
+        h2 {
+            font-size: clamp(1.4rem, 5vw, 2.5rem)
+        }
+
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            display: none;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .popup {
+            background-color: rgb(235, 120, 139);
+            padding: 40px;
+            border-radius: 5px;
+            text-align: center;
+            animation: fadeIn 0.3s ease-in-out;
+        }
+
+        .close-btn {
+            background: rgb(221, 37, 50);
+            color: white;
+            border: none;
+            padding: 8px 12px;
+            cursor: pointer;
+            border-radius: 5px;
+            margin-top: 15px;
+        }
+
+        .close-btn:hover {
+            background: rgb(162, 34, 43);
+        }   
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: scale(0.9);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <main>
+        <img src="./assets/Cute.png" alt="Cute character">
+        <h1>Do you love me?</h1>
+
+        <div class="btn-group">
+            <button id="yesBtn">Yes 💖</button>
+            <button id="btn">No</button>
+        </div>
+
+        <div class="overlay" id="popupOverlay">
+            <div class="popup">
+                <img src="./assets/Cute-kiss.png" alt="Cute kiss character">
+                <h2>Yehey! 💖</h2>
+                <button class="close-btn" id="closePopup">Close</button>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        const yesBtn = document.querySelector('#yesBtn');
+        const popupOverlay = document.querySelector('#popupOverlay');
+        const closePopup = document.querySelector('#closePopup');
+        const btn = document.querySelector('#btn');
+
+        function isSmallScreen() {
+            return window.innerWidth <= 480;
+        }
+
+        btn.addEventListener('mouseover', () => {
+            if (isSmallScreen()) return;
+
+            const margin = 20;
+            const btnW = btn.offsetWidth;
+            const btnH = btn.offsetHeight;
+
+            const x = margin + Math.random() * (window.innerWidth - btnW - margin * 2);
+            const y = margin + Math.random() * (window.innerHeight - btnH - margin * 2);
+
+            btn.style.left = x + 'px';
+            btn.style.top = y + 'px';
+        });
+
+        yesBtn.addEventListener('click', () => {
+            popupOverlay.style.display = 'flex';
+        });
+
+        closePopup.addEventListener('click', () => {
+            popupOverlay.style.display = 'none';
+        });
+
+        popupOverlay.addEventListener('click', (e) => {
+            if (e.target === popupOverlay) {
+                popupOverlay.style.display = 'none';
+            }
+        });
+    </script>
+</body>
+
+</html>
